@@ -1,3 +1,4 @@
+
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -51,8 +52,8 @@ class _HomeScreenState extends State<HomeScreen> {
   StreamSubscription<void>? _timeLimitReachedSubscription;
 
   int _stepCount = 0;
-  final int _stepGoal = 1000;
-  Duration _timeRemaining = const Duration(minutes: 15, seconds: 0);
+  final int _stepGoal = 100;
+  Duration _timeRemaining = const Duration(minutes: 1, seconds: 0);
 
   @override
   void initState() {
@@ -66,7 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _stepCountSubscription = _pedometerHandler.stepCountStream.listen(_onStepCount);
     }
 
-    // Request usage stats permission
+    await _checkOverlayPermission();
     await _checkUsageStatsPermission();
 
     _appUsageHandler.startMonitoring();
@@ -97,6 +98,29 @@ class _HomeScreenState extends State<HomeScreen> {
       alignment: OverlayAlignment.center,
       flag: OverlayFlag.focusPointer,
     );
+  }
+
+  Future<void> _checkOverlayPermission() async {
+    bool? isGranted = await FlutterOverlayWindow.isPermissionGranted();
+    if (isGranted == null || !isGranted) {
+      // ignore: use_build_context_synchronously
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Permission Required'),
+          content: const Text('Please grant overlay permission to this app in the settings.'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                FlutterOverlayWindow.requestPermission();
+                Navigator.of(context).pop();
+              },
+              child: const Text('Open Settings'),
+            ),
+          ],
+        ),
+      );
+    }
   }
 
   Future<void> _checkUsageStatsPermission() async {

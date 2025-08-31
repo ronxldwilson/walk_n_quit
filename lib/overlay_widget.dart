@@ -18,7 +18,7 @@ class _OverlayWidgetState extends State<OverlayWidget> {
   StreamSubscription<int>? _stepCountSubscription;
   int _initialStepCount = 0;
   int _currentStepCount = 0;
-  final int _stepGoal = 1000;
+  final int _stepGoal = 100;
 
   @override
   void initState() {

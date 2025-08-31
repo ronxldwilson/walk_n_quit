@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:usage_stats/usage_stats.dart';
 
 class AppUsageHandler {
-  final Duration _timeLimit = const Duration(minutes: 15);
+  final Duration _timeLimit = const Duration(minutes: 1);
   Timer? _timer;
   final StreamController<void> _timeLimitReachedController = StreamController<void>.broadcast();
   final StreamController<Duration> _timeRemainingController = StreamController<Duration>.broadcast();
